@@ -4,15 +4,9 @@ import os
 import json
 from IPython.display import display
 
-<<<<<<< HEAD
 client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY",""))
 
 openai.api_key = os.environ.get("OPENAI_API_KEY","")
-=======
-client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY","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"))
-
-openai.api_key = os.environ.get("OPENAI_API_KEY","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")
->>>>>>> e259f2b (Inital creation of models, the generation prompt command needs to be updated)
 
 def show_json(obj):
     display(json.loads(obj.model_dump_json()))
