@@ -1,0 +1,122 @@
+[
+    {
+        "id": "42c027e4ff9730fbb3de84c1af0d2c506e41c3e4",
+        "summary_A": "Harry Potter star Daniel Radcliffe gets \u00a320M fortune as he turns 18 Monday\nYoung actor says he has no plans to fritter his cash away\nRadcliffe's earnings from first five Potter films have been held in trust fund",
+        "summary_B": "As Daniel Radcliffe turns 18, he gains access to his \u00a320 million Harry Potter fortune but insists he will remain sensible with his money, preferring to spend on books and CDs rather than lavish purchases. Despite increased fame and media attention, Radcliffe says he is determined to avoid the pitfalls often associated with young stars and continues to pursue diverse acting projects beyond the Harry Potter series.",
+        "generated_summary_assigned_to": "B",
+        "correct_answer": "B",
+        "model_raw_output": "B",
+        "model_parsed_choice": "B",
+        "is_correct": true,
+        "error": null,
+        "status": "evaluated"
+    },
+    {
+        "id": "ee8871b15c50d0db17b0179a6d2beab35065f1e9",
+        "summary_A": "CNN correspondent Soledad O\u2019Brien reports from the \"forgotten floor\" of Miami-Dade\u2019s pretrial detention facility, where many severely mentally ill inmates are held without adequate treatment, often cycling between jail and hospitals due to avoidable charges. Judge Steven Leifman, an advocate for reform, explains how the system fails the mentally ill and highlights a new initiative to divert such inmates to a mental health facility for treatment rather than incarceration. The article underscores the urgent need for systemic change to provide humane care and reduce costs, rather than perpetuating a cycle of neglect and punishment.",
+        "summary_B": "Mentally ill inmates in Miami are housed on the \"forgotten floor\"\nJudge Steven Leifman says most are there as a result of \"avoidable felonies\"\nWhile CNN tours facility, patient shouts: \"I am the son of the president\"\nLeifman says the system is unjust and he's fighting for change",
+        "generated_summary_assigned_to": "A",
+        "correct_answer": "A",
+        "model_raw_output": "A",
+        "model_parsed_choice": "A",
+        "is_correct": true,
+        "error": null,
+        "status": "evaluated"
+    },
+    {
+        "id": "06352019a19ae31e527f37f7571c6dd7f0c5da37",
+        "summary_A": "\"I thought I was going to die,\" driver says\nMan says pickup truck was folded in half; he just has cut on face\nDriver: \"I probably had a 30-, 35-foot free fall\"\nMinnesota bridge collapsed during rush hour Wednesday",
+        "summary_B": "Survivors of the Minneapolis bridge collapse described terrifying experiences as the bridge suddenly gave way, sending vehicles and people plunging into the Mississippi River, with some cars catching fire and others submerged. Amid the chaos, bystanders and emergency responders worked quickly to rescue injured children and adults, despite difficult access for ambulances and ongoing danger. Many survivors recounted feelings of disbelief and relief at having survived the disaster, with some narrowly escaping death as vehicles slid into the water around them.",
+        "generated_summary_assigned_to": "B",
+        "correct_answer": "B",
+        "model_raw_output": "A",
+        "model_parsed_choice": "A",
+        "is_correct": false,
+        "error": null,
+        "status": "evaluated"
+    },
+    {
+        "id": "24521a2abb2e1f5e34e6824e0f9e56904a2b0e88",
+        "summary_A": "Five small polyps found during procedure; \"none worrisome,\" spokesman says\nPresident reclaims powers transferred to vice president\nBush undergoes routine colonoscopy at Camp David",
+        "summary_B": "President Bush had five small, non-worrisome polyps removed from his colon during a routine colonoscopy, and he resumed his duties shortly after the procedure. The polyps were sent for further examination, with results expected in a few days, and Bush is reported to be in good spirits. Vice President Cheney temporarily assumed presidential power during the procedure, but no official action was needed.",
+        "generated_summary_assigned_to": "B",
+        "correct_answer": "B",
+        "model_raw_output": "A",
+        "model_parsed_choice": "A",
+        "is_correct": false,
+        "error": null,
+        "status": "evaluated"
+    },
+    {
+        "id": "7fe70cc8b12fab2d0a258fababf7d9c6b5e1262a",
+        "summary_A": "NFL chief, Atlanta Falcons owner critical of Michael Vick's conduct\nNFL suspends Falcons quarterback indefinitely without pay\nVick admits funding dogfighting operation but says he did not gamble\nVick due in federal court Monday; future in NFL remains uncertain",
+        "summary_B": "NFL quarterback Michael Vick has been indefinitely suspended without pay after admitting to participating in a dogfighting ring and agreeing to a plea deal with federal prosecutors. Vick faces up to five years in prison and significant fines, and the league may seek to recover $22 million of his signing bonus. The case has prompted strong condemnation from the NFL and the Atlanta Falcons, and Vick could also face state charges in Virginia.",
+        "generated_summary_assigned_to": "B",
+        "correct_answer": "B",
+        "model_raw_output": "A",
+        "model_parsed_choice": "A",
+        "is_correct": false,
+        "error": null,
+        "status": "evaluated"
+    },
+    {
+        "id": "a1ebb8bb4d370a1fdf28769206d572be60642d70",
+        "summary_A": "After CNN reported the story of 5-year-old Youssif, an Iraqi boy severely burned in an attack, there was a global outpouring of support, with the Children's Burn Foundation in California offering to cover his medical treatment and bring his family to the U.S. for surgeries. Youssif's parents expressed deep gratitude and hope for his recovery, though they still face challenges obtaining visas and remaining safe in Iraq.",
+        "summary_B": "Parents beam with pride, can't stop from smiling from outpouring of support\nMom: \"I was so happy I didn't know what to do\"\nBurn center in U.S. has offered to provide treatment for reconstructive surgeries\nDad says, \"Anything for Youssif\"",
+        "generated_summary_assigned_to": "A",
+        "correct_answer": "A",
+        "model_raw_output": "A",
+        "model_parsed_choice": "A",
+        "is_correct": true,
+        "error": null,
+        "status": "evaluated"
+    },
+    {
+        "id": "7c0e61ac829a3b3b653e2e3e7536cc4881d1f264",
+        "summary_A": "Driven by poverty, violence, and lack of government support in Iraq, more women are turning to prostitution as a last resort to provide for their children, despite the shame and danger involved. Humanitarian workers highlight that many of these women are war victims with no other options, and activists are urging Iraqi leaders to address this growing crisis. The women interviewed express deep anguish over their choices, emphasizing they are motivated solely by the need to ensure their children's survival.",
+        "summary_B": "Aid workers: Violence, increased cost of living drive women to prostitution\nGroup is working to raise awareness of the problem with Iraq's political leaders\nTwo Iraqi mothers tell CNN they turned to prostitution to help feed their children\n\"Everything is for the children,\" one woman says",
+        "generated_summary_assigned_to": "A",
+        "correct_answer": "A",
+        "model_raw_output": "A",
+        "model_parsed_choice": "A",
+        "is_correct": true,
+        "error": null,
+        "status": "evaluated"
+    },
+    {
+        "id": "f0d73bdab711763e745cdc75850861c9018f235d",
+        "summary_A": "Colombian military forces killed Tomas Medina Caracas, also known as \"El Negro Acacio,\" a senior FARC commander and alleged key figure in the group's cocaine trafficking operations, during an air raid on a jungle camp. Medina Caracas had been indicted in the U.S. for drug trafficking and kidnapping, and his death is seen as a significant blow to FARC's operations.",
+        "summary_B": "Tomas Medina Caracas was a fugitive from a U.S. drug trafficking indictment\n\"El Negro Acacio\" allegedly helped manage extensive cocaine network\nU.S. Justice Department indicted him in 2002\nColombian military: He was killed in an attack on a guerrilla encampment",
+        "generated_summary_assigned_to": "A",
+        "correct_answer": "A",
+        "model_raw_output": "A",
+        "model_parsed_choice": "A",
+        "is_correct": true,
+        "error": null,
+        "status": "evaluated"
+    },
+    {
+        "id": "5e22bbfc7232418b8d2dd646b952e404df5bd048",
+        "summary_A": "President Bush says Tony Snow \"will battle cancer and win\"  Job of press secretary \"has been a dream for me,\" Snow says  Snow leaving on September 14, will be succeeded by Dana Perino",
+        "summary_B": "White House press secretary Tony Snow will step down on September 14 due to financial reasons as he continues cancer treatment, and will be replaced by deputy press secretary Dana Perino. President Bush praised Snow\u2019s service and expressed confidence in his recovery. Snow reported that his health is stable and he plans to remain active in media, though not as a full-time anchor.",
+        "generated_summary_assigned_to": "B",
+        "correct_answer": "B",
+        "model_raw_output": "B",
+        "model_parsed_choice": "B",
+        "is_correct": true,
+        "error": null,
+        "status": "evaluated"
+    },
+    {
+        "id": "613d6311ec2c1985bd44707d1796d275452fe156",
+        "summary_A": "Empty anti-tank weapon turns up in front of New Jersey home\nDevice handed over to Army ordnance disposal unit\nWeapon not capable of being reloaded, experts say",
+        "summary_B": "Police and FBI are investigating after a resident found an empty, 20-year-old AT4 anti-tank rocket launcher tube on her Jersey City lawn. The launcher, which is no longer operable or dangerous, has been turned over to Army officials, and authorities are working to determine its origin and how it ended up in a residential area. There is no indication of recent use or any link to terrorism.",
+        "generated_summary_assigned_to": "B",
+        "correct_answer": "B",
+        "model_raw_output": "B",
+        "model_parsed_choice": "B",
+        "is_correct": true,
+        "error": null,
+        "status": "evaluated"
+    }
+]
