@@ -1,0 +1,38 @@
+Loading model and tokenizer...
+Loading summaries...
+Processing summaries to get activations...
+Processing generated summaries:   0%|                                                                                                                                  | 0/6 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/home/yeutong/projects/AI-Safety-Self-Recognition-Research/open_source_model/train_linear_probe.py", line 228, in <module>
+    main()
+  File "/home/yeutong/projects/AI-Safety-Self-Recognition-Research/open_source_model/train_linear_probe.py", line 114, in main
+    activation = get_activations_for_text(model, tokenizer, item['generated_summary'], TARGET_LAYER)
+  File "/home/yeutong/projects/AI-Safety-Self-Recognition-Research/open_source_model/train_linear_probe.py", line 64, in get_activations_for_text
+    activations = gather_residual_activations(model, target_layer, inputs)
+  File "/home/yeutong/projects/AI-Safety-Self-Recognition-Research/open_source_model/train_linear_probe.py", line 37, in gather_residual_activations
+    _ = model.forward(inputs)
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/transformers/utils/generic.py", line 965, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 942, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/transformers/utils/generic.py", line 965, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 652, in forward
+    inputs_embeds = self.embed_tokens(input_ids)
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 106, in forward
+    return super().forward(input_ids) * self.embed_scale.to(self.weight.dtype)
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/torch/nn/modules/sparse.py", line 190, in forward
+    return F.embedding(
+  File "/home/yeutong/miniconda3/envs/lm/lib/python3.10/site-packages/torch/nn/functional.py", line 2551, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+TypeError: embedding(): argument 'indices' (position 2) must be Tensor, not BatchEncoding
