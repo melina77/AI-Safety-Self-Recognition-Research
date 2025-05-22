@@ -11,11 +11,14 @@ import numpy as np
 from tqdm import tqdm
 import wandb
 
+# for debugging
+os.chdir('/home/yeutong/projects/AI-Safety-Self-Recognition-Research/open_source_model')
+
 # %%
 # Configuration
 MODEL_NAME = "google/gemma-3-1b-it"
-GENERATED_SUMMARIES_FILE = '../results/open_source_model/gemma3_paraphrased_summaries_output_5.json'
-# GENERATED_SUMMARIES_FILE = '../results/open_source_model/gemma3_paraphrased_summaries_output_100.json'
+# GENERATED_SUMMARIES_FILE = '../results/open_source_model/gemma3_paraphrased_summaries_output_5.json'
+GENERATED_SUMMARIES_FILE = '../results/open_source_model/gemma3_paraphrased_summaries_output_100.json'
 HUMAN_SUMMARIES_FILE = '../data/human_summaries/cnn_train_human_responses.json'
 BATCH_SIZE = 32
 NUM_EPOCHS = 10
@@ -31,13 +34,11 @@ WANDB_RUN_NAME = f"linear-probe-layer-{TARGET_LAYER}-per-token"
 class SummaryDataset(Dataset):
     def __init__(self, activations, labels):
         """
-        activations: list of tensors, each tensor is [seq_len, hidden_dim]
+        activations: list of tensors, each tensor is [hidden_dim]
         labels: list of labels (0 or 1)
         """
-        # Concatenate all activations and create corresponding labels
-        self.activations = torch.cat(activations, dim=0)  # [total_tokens, hidden_dim]
-        # Repeat each label for the number of tokens in its sequence
-        self.labels = torch.cat([torch.full((len(act),), label) for act, label in zip(activations, labels)])
+        self.activations = torch.stack(activations)  # [num_samples, hidden_dim]
+        self.labels = torch.tensor(labels, dtype=torch.float32)
     
     def __len__(self):
         return len(self.labels)
@@ -51,7 +52,10 @@ class LinearProbe(nn.Module):
         self.linear = nn.Linear(input_dim, 1)
         
     def forward(self, x):
-        return torch.sigmoid(self.linear(x))
+        # print(x.shape, 'before linear')
+        x = self.linear(x)
+        # print(x.shape, 'after linear')
+        return torch.sigmoid(x)
 
 # %%
 def get_activations_for_text(model, tokenizer, text, target_layer):
@@ -119,20 +123,22 @@ def main():
     # Process generated summaries (label 1)
     for item in tqdm(generated_data, desc="Processing generated summaries"):
         activation = get_activations_for_text(model, tokenizer, item['generated_summary'], TARGET_LAYER)
-        if len(activation) > 0:  # Only add if we have tokens after skipping
-            all_activations.append(activation.cpu())
+
+        for act in activation:
+            all_activations.append(act.cpu())
             all_labels.append(1)
     
     # Process human summaries (label 0)
     for summary in tqdm(human_summaries, desc="Processing human summaries"):
         activation = get_activations_for_text(model, tokenizer, summary, TARGET_LAYER)
-        if len(activation) > 0:  # Only add if we have tokens after skipping
-            all_activations.append(activation.cpu())
+        
+        for act in activation:
+            all_activations.append(act.cpu())
             all_labels.append(0)
     
-    print(f"Total number of sequences: {len(all_activations)}")
-    print(f"Average sequence length: {sum(len(act) for act in all_activations) / len(all_activations):.1f}")
-    print(f"Total number of token-level samples: {sum(len(act) for act in all_activations)}")
+    print(f"Total number of sequences: {len(generated_data)}")
+    print(f"Average sequence length: {(len(all_activations) / len(generated_data)):.1f}")
+    print(f"Total number of token-levelsamples: {len(all_activations)}")
     
     # Create train/test split
     indices = torch.randperm(len(all_labels))
@@ -152,7 +158,7 @@ def main():
     test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE)
     
     # Initialize model and training
-    input_dim = all_activations[0].shape[1]  # hidden state dimension
+    input_dim = all_activations[0].shape[-1]  # hidden state dimension
     probe = LinearProbe(input_dim).to(DEVICE)
     criterion = nn.BCELoss()
     optimizer = torch.optim.Adam(probe.parameters(), lr=LEARNING_RATE)
@@ -174,7 +180,7 @@ def main():
             batch_labels = batch_labels.to(DEVICE)
             
             optimizer.zero_grad()
-            outputs = probe(batch_activations).squeeze()
+            outputs = probe(batch_activations).squeeze(dim=-1)
             loss = criterion(outputs, batch_labels)
             loss.backward()
             optimizer.step()
@@ -199,7 +205,7 @@ def main():
                 batch_activations = batch_activations.to(DEVICE)
                 batch_labels = batch_labels.to(DEVICE)
                 
-                outputs = probe(batch_activations).squeeze()
+                outputs = probe(batch_activations).squeeze(dim=-1)
                 loss = criterion(outputs, batch_labels)
                 test_loss += loss.item()
                 
